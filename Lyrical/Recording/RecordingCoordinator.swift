@@ -462,7 +462,13 @@ final class RecordingCoordinator: NSObject, ObservableObject, AVCaptureFileOutpu
     private func configureAudioSession() {
         do {
             let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playAndRecord, mode: .videoRecording, options: [.defaultToSpeaker, .allowBluetoothHFP])
+            // Xcode 26 renamed the hands-free Bluetooth audio option.
+            #if compiler(>=6.2)
+            let handsFree: AVAudioSession.CategoryOptions = .allowBluetoothHFP
+            #else
+            let handsFree: AVAudioSession.CategoryOptions = .allowBluetooth
+            #endif
+            try session.setCategory(.playAndRecord, mode: .videoRecording, options: [.defaultToSpeaker, handsFree])
             try session.setActive(true)
         } catch {
             message = error.localizedDescription
