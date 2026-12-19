@@ -24,3 +24,7 @@ xcuserdata/
 *.mobileprovision
 *.pem
 *.key
+
+# Separate local checkout and Xcode workspace state
+/Fitness/
+/Lyrical.xcodeproj/project.xcworkspace/

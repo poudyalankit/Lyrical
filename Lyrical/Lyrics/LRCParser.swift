@@ -19,17 +19,20 @@ enum LRCParser {
             guard let regex else { continue }
             let range = NSRange(rawLine.startIndex..<rawLine.endIndex, in: rawLine)
             let matches = regex.matches(in: rawLine, range: range)
-            guard matches.isEmpty == false else { continue }
 
-            let lyricStart = matches.last?.range.location.advanced(by: matches.last?.range.length ?? 0) ?? 0
-            let lyricRange = rawLine.index(rawLine.startIndex, offsetBy: min(lyricStart, rawLine.count))..<rawLine.endIndex
-            let lyricBody = String(rawLine[lyricRange])
-            let words = parseWordTimings(in: lyricBody, with: wordRegex)
+            guard let last = matches.last, let stamp = Range(last.range, in: rawLine) else { continue }
+            let lyricBody = String(rawLine[stamp.upperBound...])
+            let words = parseWordTimings(in: lyricBody, with: wordRegex, start: time(from: matches[0], in: rawLine))
             let lyric = cleanLyric(lyricBody)
             guard lyric.isEmpty == false else { continue }
 
             for match in matches {
-                timedLines.append((time(from: match, in: rawLine), lyric, words))
+                let start = time(from: match, in: rawLine)
+                let shift = start - time(from: matches[0], in: rawLine)
+                let adjusted = shift == 0 ? words : words.map {
+                    LyricWordTiming(id: UUID(), text: $0.text, time: $0.time + shift)
+                }
+                timedLines.append((start, lyric, adjusted))
             }
         }
 
@@ -56,13 +59,15 @@ enum LRCParser {
             }
     }
 
-    private static func parseWordTimings(in text: String, with regex: NSRegularExpression?) -> [LyricWordTiming] {
+    private static func parseWordTimings(in text: String, with regex: NSRegularExpression?, start: TimeInterval) -> [LyricWordTiming] {
         guard let regex else { return [] }
         let range = NSRange(text.startIndex..<text.endIndex, in: text)
         let matches = regex.matches(in: text, range: range)
-        guard matches.isEmpty else { return [] }
 
-        return matches.enumerated().compactMap { index, match in
+        guard let first = matches.first, let stamp = Range(first.range, in: text) else { return [] }
+        let prefix = text[..<stamp.lowerBound].trimmingCharacters(in: .whitespacesAndNewlines)
+        var words = prefix.isEmpty ? [] : [LyricWordTiming(id: UUID(), text: prefix, time: start)]
+        let timed: [LyricWordTiming] = matches.enumerated().compactMap { index, match in
             let wordStart = match.range.location + match.range.length
             let wordEnd = index + 1 < matches.count ? matches[index + 1].range.location : text.utf16.count
             guard wordEnd > wordStart,
@@ -74,6 +79,8 @@ enum LRCParser {
             guard word.isEmpty == false else { return nil }
             return LyricWordTiming(id: UUID(), text: word, time: time(from: match, in: text))
         }
+        words.append(contentsOf: timed)
+        return words
     }
 
     fileprivate static func inferredWordTimings(for lyric: String, start: TimeInterval, end: TimeInterval) -> [LyricWordTiming] {
@@ -201,6 +208,11 @@ private final class TTMLParser: NSObject, XMLParserDelegate {
 
     private static func time(from text: String?) -> TimeInterval? {
         guard let text else { return nil }
+        if text.hasSuffix("s") {
+            let milliseconds = text.hasSuffix("ms")
+            guard let value = Double(text.dropLast(milliseconds ? 2 : 1)), value.isFinite, value >= 0 else { return nil }
+            return milliseconds ? value / 1000 : value
+        }
         let parts = text.split(separator: ":").map(String.init)
         guard parts.count == 3,
               let hours = Double(parts[0]),

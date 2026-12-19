@@ -1,22 +1,21 @@
 import SwiftUI
+import UserNotifications
 
 @main
 struct LyricalApp: App {
-    @Environment(\.scenePhase) private var scenePhase
     @StateObject private var store = ProjectStore()
-    @StateObject private var fitnessStore = FitnessStore()
-    @StateObject private var reminders = FitnessReminders()
 
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .environmentObject(store)
-                .environmentObject(fitnessStore)
-                .environmentObject(reminders)
-                .task { await reminders.refresh(requestPermission: true) }
-                .onChange(of: scenePhase) { _, phase in
-                    if phase == .active {
-                        Task { await reminders.refresh(requestPermission: true) }
+                .task {
+                    // Retire check-ins queued by earlier builds without asking for permission.
+                    let center = UNUserNotificationCenter.current()
+                    let ids = await center.pendingNotificationRequests()
+                        .map(\.identifier).filter { $0.hasPrefix("fitness.checkin.") }
+                    if !ids.isEmpty {
+                        center.removePendingNotificationRequests(withIdentifiers: ids)
                     }
                 }
         }

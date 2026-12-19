@@ -4,14 +4,6 @@
 <dict>
 	<key>CFBundleDisplayName</key>
 	<string>Lyrical</string>
-	<key>CFBundleExecutable</key>
-	<string>$(EXECUTABLE_NAME)</string>
-	<key>CFBundleIdentifier</key>
-	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
-	<key>CFBundleInfoDictionaryVersion</key>
-	<string>6.0</string>
-	<key>CFBundleName</key>
-	<string>$(PRODUCT_NAME)</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -26,6 +18,14 @@
 			</array>
 		</dict>
 	</array>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
 	<key>CFBundlePackageType</key>
 	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
 	<key>CFBundleShortVersionString</key>
@@ -39,7 +39,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Lyrical uses the camera to record lip-sync takes for each lyric segment.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Lyrical uses the microphone while recording takes, then replaces take audio during export.</string>
+	<string>Lyrical records audio with each video take and keeps it in exported clips.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Lyrical can save final exported videos to your photo library.</string>
 	<key>UIApplicationSceneManifest</key>

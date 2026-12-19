@@ -1,0 +1,16 @@
+name: Lyrical checks
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Test lyric timing and build for iPhone
+        run: Scripts/check.sh

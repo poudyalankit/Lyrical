@@ -6,32 +6,25 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-        AA0000010000000000000090 /* FitnessReminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000091 /* FitnessReminders.swift */; };
-		AA0000010000000000000001 /* LyricalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000011 /* LyricalApp.swift */; };
-		AA0000010000000000000002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000012 /* Models.swift */; };
-		AA0000010000000000000003 /* LRCParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000013 /* LRCParser.swift */; };
-		AA0000010000000000000004 /* ProjectStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000014 /* ProjectStore.swift */; };
-		AA0000010000000000000005 /* RecordingCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000015 /* RecordingCoordinator.swift */; };
-		AA0000010000000000000006 /* ExportCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000016 /* ExportCoordinator.swift */; };
-		AA0000010000000000000007 /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000017 /* CameraPreview.swift */; };
-		AA0000010000000000000008 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000018 /* ContentView.swift */; };
-		AA0000010000000000000009 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0000010000000000000019 /* Assets.xcassets */; };
-/* End PBXBuildFile section */
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		AA0000010000000000000091 = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (Info.plist,);
+			target = AA0000010000000000000050 /* Lyrical */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		AA0000010000000000000041 /* Lyrical */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (AA0000010000000000000091,);
+			path = Lyrical;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFileReference section */
-        AA0000010000000000000091 /* FitnessReminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitnessReminders.swift; sourceTree = "<group>"; };
 		AA0000010000000000000010 /* Lyrical.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lyrical.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		AA0000010000000000000011 /* LyricalApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LyricalApp.swift; sourceTree = "<group>"; };
-		AA0000010000000000000012 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
-		AA0000010000000000000013 /* LRCParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LRCParser.swift; sourceTree = "<group>"; };
-		AA0000010000000000000014 /* ProjectStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectStore.swift; sourceTree = "<group>"; };
-		AA0000010000000000000015 /* RecordingCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingCoordinator.swift; sourceTree = "<group>"; };
-		AA0000010000000000000016 /* ExportCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportCoordinator.swift; sourceTree = "<group>"; };
-		AA0000010000000000000017 /* CameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
-		AA0000010000000000000018 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		AA0000010000000000000019 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		AA0000010000000000000020 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -51,24 +44,6 @@
 				AA0000010000000000000041 /* Lyrical */,
 				AA0000010000000000000042 /* Products */,
 			);
-			sourceTree = "<group>";
-		};
-		AA0000010000000000000041 /* Lyrical */ = {
-			isa = PBXGroup;
-			children = (
-				AA0000010000000000000011 /* LyricalApp.swift */,
-                AA0000010000000000000091 /* FitnessReminders.swift */,
-				AA0000010000000000000012 /* Models.swift */,
-				AA0000010000000000000013 /* LRCParser.swift */,
-				AA0000010000000000000014 /* ProjectStore.swift */,
-				AA0000010000000000000015 /* RecordingCoordinator.swift */,
-				AA0000010000000000000016 /* ExportCoordinator.swift */,
-				AA0000010000000000000017 /* CameraPreview.swift */,
-				AA0000010000000000000018 /* ContentView.swift */,
-				AA0000010000000000000019 /* Assets.xcassets */,
-				AA0000010000000000000020 /* Info.plist */,
-			);
-			path = Lyrical;
 			sourceTree = "<group>";
 		};
 		AA0000010000000000000042 /* Products */ = {
@@ -94,6 +69,7 @@
 			);
 			dependencies = (
 			);
+			fileSystemSynchronizedGroups = (AA0000010000000000000041 /* Lyrical */,);
 			name = Lyrical;
 			packageProductDependencies = (
 			);
@@ -140,7 +116,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AA0000010000000000000009 /* Assets.xcassets in Resources */,
+
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -151,15 +127,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AA0000010000000000000001 /* LyricalApp.swift in Sources */,
-                AA0000010000000000000090 /* FitnessReminders.swift in Sources */,
-				AA0000010000000000000002 /* Models.swift in Sources */,
-				AA0000010000000000000003 /* LRCParser.swift in Sources */,
-				AA0000010000000000000004 /* ProjectStore.swift in Sources */,
-				AA0000010000000000000005 /* RecordingCoordinator.swift in Sources */,
-				AA0000010000000000000006 /* ExportCoordinator.swift in Sources */,
-				AA0000010000000000000007 /* CameraPreview.swift in Sources */,
-				AA0000010000000000000008 /* ContentView.swift in Sources */,
+
+
+
+
+
+
+
+
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

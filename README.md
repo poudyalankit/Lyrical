@@ -1,39 +1,28 @@
+<p align="center">
+  <img src="Lyrical/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="96" alt="Lyrical app icon">
+</p>
+
 # Lyrical
 
-Lyrical is a native SwiftUI iOS app with tools for line-by-line video recording and personal fitness tracking.
+I built Lyrical to make lip-sync TikToks on my iPhone. If I nail the first few lines and miss the next one, I can redo just that line. I can also change the shot between lines, record a few takes, and pick my favorites later.
 
-## Video Studio
+<p align="center">
+  <img src="Docs/Screenshots/project.png" width="31%" alt="Project dashboard with starred takes and notes">
+  <img src="Docs/Screenshots/timeline.png" width="31%" alt="Clip window and synchronized lyric preview">
+  <img src="Docs/Screenshots/line.png" width="31%" alt="One lyric line with playback, recording and timing controls">
+</p>
 
-- MP3/WAV song import and local copy into app support storage.
-- LRC and TTML lyric import, including word-by-word lyric highlighting.
-- Project dashboard with per-line progress states.
-- Multiple local projects with a projects home screen.
-- Timeline controls for global lyric sync offset and a focused 15/30/60 second clip window.
-- Manual segment timing tweaks.
-- Camera-first recording studio with lyric teleprompter overlay.
-- Quick camera/lens buttons and pinch-to-zoom in the recorder.
-- Automatic segment-length record/playback stop.
-- Unlimited local takes per line.
-- Take preview and starring.
-- Export individual starred takes or assemble a full video, with trimmed and uncut options and original recorded audio.
+## Make a video
 
-## Fitness
+1. Import a song and a timed LRC or TTML lyrics file. [See an example LRC file](Docs/NeonDrive.lrc).
+2. Open **Edit Timeline** to choose a clip, preview the lyrics, and fine-tune the timing.
+3. Pick a line and tap **Record New Take**. Follow the highlighted words and add a little time before or after the line if you need it.
+4. Star your favorite takes. Export one line or stitch the starred takes together as a trimmed or uncut MP4.
 
-- Workout A/B and run logging with autosave, optional accessory exercises, and an abs add-on.
-- Weekly goals of three lifting sessions and one run, a calendar, and progress graphs.
-- Run distance and minutes/seconds pace, plus a rest timer.
-- Food, calorie/protein goals and goal history, body weight, and progress photos.
-- Editable history, JSON imports, fitness data exports, and workout summaries copied to the clipboard.
-- Randomized food/workout reminders in three daily windows. Local notifications are scheduled 20 days ahead and refreshed when the app opens.
+The song guides you while recording. Exports keep the camera audio, so you can add the matching sound in TikTok. Projects and takes stay on your device.
 
-Fitness data and recorded media are stored locally on the device. Personal import files, build output, and Xcode user settings are excluded from this repository.
+## Run it
 
-## Build
+Open `Lyrical.xcodeproj` in Xcode, select your signing team, and run on an iPhone with iOS 17 or later. Use a real device to test the camera and microphone.
 
-Open `Lyrical.xcodeproj` in Xcode, choose a development team for device signing, then build/run on an iPhone.
-
-For a signing-free compile check:
-
-```sh
-xcodebuild -project Lyrical.xcodeproj -scheme Lyrical -destination generic/platform=iOS -derivedDataPath .build/DerivedData CODE_SIGNING_ALLOWED=NO build
-```
+[Development and testing](Docs/Development.md) · [Upgrading an existing install](Docs/Development.md#upgrading-an-existing-install)
