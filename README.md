@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="Lyrical/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="96" alt="Lyrical app icon">
-</p>
-
 # Lyrical
 
 I built Lyrical to make lip-sync TikToks on my iPhone. If I nail the first few lines and miss the next one, I can redo just that line. I can also change the shot between lines, record a few takes, and pick my favorites later.
